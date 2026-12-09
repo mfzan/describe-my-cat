@@ -21,6 +21,9 @@ OUTPUT_FILE = os.path.join(OUTPUT_DIR, "entry.txt")
 
 
 def main() -> int:
+    # Guard the gate: the scorer only accepts 1–200 characters.
+    if not 1 <= len(LINE) <= 200 or "\n" in LINE:
+        raise ValueError("entry line must be a single line of 1-200 characters")
     os.umask(0o022)
     # Create the output directory if it is missing, but never chmod it:
     # it may be root-owned, and chmod on it fails the whole run.
